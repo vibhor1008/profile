@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vibhor Jain — engineering leader, technical architect, and .NET engineering manager with 20+ years building and modernizing enterprise platforms.">
+  <meta name="theme-color" content="#101a32">
+  <title>Vibhor Jain | Engineering Leader & .NET Architect</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15213b;
+      --muted: #59667d;
+      --navy: #101a32;
+      --blue: #4e83ff;
+      --cyan: #59d2d0;
+      --paper: #f5f7fb;
+      --line: #e2e8f2;
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(18, 35, 69, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background: radial-gradient(ellipse at 88% 16%, rgba(89,210,208,.24), transparent 28%),
+                  radial-gradient(ellipse at 64% 120%, rgba(78,131,255,.32), transparent 38%),
+                  var(--navy);
+      padding: 26px 0 80px;
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight:750; letter-spacing:.02em; }
+    .nav-links { display:flex; gap:24px; color:#d3dced; font-size:.92rem; }
+    .nav-links a { text-decoration:none; }
+    .nav-links a:hover { color:var(--cyan); }
+    .hero-grid { display:grid; grid-template-columns: minmax(0,1.35fr) minmax(250px,.65fr); gap:60px; align-items:center; padding-top:78px; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.16em; font-size:.76rem; font-weight:750; }
+    h1 { font-size:clamp(2.55rem, 6vw, 5rem); line-height:1.04; letter-spacing:-.055em; margin:15px 0 18px; max-width:850px; }
+    .hero-lead { max-width:690px; color:#d7e0f0; font-size:1.13rem; margin:0; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; padding:11px 17px; border-radius:999px; font-weight:700; text-decoration:none; transition:transform .18s ease, background .18s ease; }
+    .button:hover { transform:translateY(-2px); }
+    .button-primary { color:#08142b; background:var(--cyan); }
+    .button-secondary { border:1px solid rgba(255,255,255,.32); color:#fff; }
+    .hero-note { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.055); border-radius:24px; padding:27px; backdrop-filter:blur(8px); }
+    .hero-note small { color:#aebbd1; text-transform:uppercase; letter-spacing:.12em; font-size:.7rem; font-weight:750; }
+    .hero-note strong { display:block; font-size:1.12rem; line-height:1.35; margin:8px 0 13px; }
+    .hero-note p { color:#c7d2e5; font-size:.91rem; margin:0; }
+    .hero-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .pill { border:1px solid rgba(255,255,255,.18); color:#e9f1ff; padding:5px 10px; border-radius:999px; font-size:.78rem; }
+    main { padding:0 0 70px; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); margin-top:-32px; position:relative; z-index:2; }
+    .metric { padding:22px 24px; border-right:1px solid var(--line); }
+    .metric:last-child { border:0; }
+    .metric b { display:block; color:var(--navy); font-size:1.42rem; letter-spacing:-.03em; }
+    .metric span { color:var(--muted); font-size:.84rem; }
+    section { padding-top:78px; scroll-margin-top:24px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:26px; }
+    .section-kicker { color:#4775db; font-size:.75rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    h2 { margin:6px 0 0; font-size:clamp(1.8rem,3.5vw,2.6rem); letter-spacing:-.045em; line-height:1.15; }
+    .section-intro { max-width:490px; color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:20px; }
+    .panel { background:var(--white); border:1px solid var(--line); border-radius:20px; padding:28px; box-shadow:0 8px 30px rgba(18,35,69,.035); }
+    .panel p:first-child { margin-top:0; }
+    .panel p:last-child { margin-bottom:0; }
+    .principles { display:grid; gap:14px; }
+    .principle { display:grid; grid-template-columns:38px 1fr; gap:12px; align-items:start; }
+    .icon { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; color:#285cd2; background:#edf3ff; font-weight:800; }
+    .principle b { display:block; margin-bottom:2px; }
+    .principle span { color:var(--muted); font-size:.9rem; }
+    .topic-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .topic { min-height:214px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:23px; }
+    .topic .topic-index { color:#5b81d9; font-size:.76rem; font-weight:800; letter-spacing:.12em; }
+    .topic h3 { margin:10px 0 7px; font-size:1.11rem; letter-spacing:-.02em; }
+    .topic p { color:var(--muted); font-size:.9rem; margin:0; }
+    .topic-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:15px; }
+    .topic-tags span { color:#42516e; background:#f1f4fa; border-radius:999px; padding:4px 8px; font-size:.72rem; }
+    .experience { display:grid; gap:14px; }
+    .role { display:grid; grid-template-columns:190px 1fr; gap:26px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px 26px; }
+    .role-date { color:var(--muted); font-size:.83rem; }
+    .role-date b { color:#3b67c5; display:block; font-size:.91rem; }
+    .role h3 { margin:0; font-size:1.08rem; }
+    .role-org { color:var(--muted); margin:2px 0 10px; font-size:.9rem; }
+    .role ul { padding-left:18px; color:#45536b; margin:0; font-size:.9rem; }
+    .role li+li { margin-top:5px; }
+    .earlier { color:var(--muted); font-size:.91rem; padding:18px 4px 0; }
+    .toolbox { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .toolbox-card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:23px; }
+    .toolbox-card h3 { margin:0 0 12px; font-size:1rem; }
+    .tool-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .tool-list span { padding:6px 10px; border-radius:999px; background:#f1f4fa; color:#465570; font-size:.8rem; }
+    .contact { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:34px; color:#fff; background:var(--navy); border-radius:22px; }
+    .contact h2 { margin:0 0 7px; }
+    .contact p { color:#cad5e7; margin:0; }
+    footer { color:#7a879b; font-size:.8rem; padding:28px 0 0; text-align:center; }
+    @media (max-width:800px) {
+      .hero-grid { grid-template-columns:1fr; gap:28px; padding-top:55px; }
+      .hero-note { max-width:540px; }
+      .metrics { grid-template-columns:repeat(2,1fr); }
+      .metric:nth-child(2) { border-right:0; }
+      .metric:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+      .about-grid { grid-template-columns:1fr; }
+      .topic-grid { grid-template-columns:repeat(2,1fr); }
+      .section-head { display:block; }
+      .section-intro { margin-top:12px; }
+    }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 28px, 1120px); }
+      .nav { align-items:flex-start; }
+      .nav-links { gap:12px; font-size:.78rem; flex-wrap:wrap; justify-content:flex-end; }
+      .hero { padding-top:20px; padding-bottom:65px; }
+      .hero-grid { padding-top:48px; }
+      .hero-lead { font-size:1rem; }
+      .metrics { margin-top:-24px; }
+      .metric { padding:16px; }
+      .metric b { font-size:1.18rem; }
+      section { padding-top:60px; }
+      .topic-grid, .toolbox { grid-template-columns:1fr; }
+      .topic { min-height:unset; }
+      .role { grid-template-columns:1fr; gap:9px; padding:21px; }
+      .contact { display:block; padding:26px; }
+      .contact .button { margin-top:19px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Vibhor Jain home">VJ<span style="color:var(--cyan)">.</span></a>
+        <div class="nav-links">
+          <a href="#about">About</a><a href="#topics">Architecture topics</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        </div>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Engineering leadership · .NET · Cloud architecture</div>
+          <h1>Building resilient platforms and teams for what’s next.</h1>
+          <p class="hero-lead">I’m Vibhor Jain, an engineering leader and technical architect with 20+ years of experience building and modernizing enterprise .NET systems—from monolith-to-microservices transformation to cloud-native delivery.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience">Explore my experience</a>
+            <a class="button button-secondary" href="mailto:vibhor254@gmail.com">Get in touch</a>
+          </div>
+        </div>
+        <aside class="hero-note" aria-label="Professional focus">
+          <small>What I bring</small>
+          <strong>Architecture direction with hands-on engineering judgment.</strong>
+          <p>I shape technical roadmaps, guide service decomposition, review designs and code, and help teams resolve difficult production issues.</p>
+          <div class="hero-pills"><span class="pill">20+ years</span><span class="pill">.NET 10</span><span class="pill">Microservices</span><span class="pill">AI-assisted delivery</span></div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="metrics" aria-label="Career highlights">
+      <div class="metric"><b>20+ years</b><span>Building enterprise software</span></div>
+      <div class="metric"><b>.NET 10</b><span>Modernization and platform design</span></div>
+      <div class="metric"><b>Multiple teams · ~20</b><span>Engineers across delivery teams</span></div>
+      <div class="metric"><b>Cloud native</b><span>Architecture and governance</span></div>
+    </div>
+
+    <section id="about">
+      <div class="section-head">
+        <div><div class="section-kicker">About</div><h2>Technology leadership that connects strategy to delivery.</h2></div>
+        <p class="section-intro">I work across engineering management and technical architecture: setting direction, building alignment, and staying close to the decisions that shape software quality.</p>
+      </div>
+      <div class="about-grid">
+        <article class="panel">
+          <p>My work spans enterprise .NET architecture, cloud solutions, and large-scale modernization. I have led teams and partnered across functions to turn complex systems into platforms that can evolve and ship independently.</p>
+          <p>At NSight, I lead a migration from a monolith to .NET 10 microservices, define service boundaries and interfaces, and guide an AI-assisted specification process that produces HLDs, LLDs, and service manuals. I review the generated artifacts and help teams apply them to delivery.</p>
+          <p>I value clear architecture decisions, pragmatic governance, steady mentoring, and operational learning from production.</p>
+        </article>
+        <aside class="panel principles" aria-label="Leadership approach">
+          <div class="principle"><div class="icon">01</div><div><b>Set a useful direction</b><span>Roadmaps and architecture choices tied to product and delivery priorities.</span></div></div>
+          <div class="principle"><div class="icon">02</div><div><b>Keep teams aligned</b><span>Design reviews, service contracts, engineering practices, and mentoring.</span></div></div>
+          <div class="principle"><div class="icon">03</div><div><b>Stay close to reality</b><span>Hands-on reviews, performance work, and root-cause analysis.</span></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="section-head">
+        <div><div class="section-kicker">Architecture topics</div><h2>Questions I explore in modern service design.</h2></div>
+        <p class="section-intro">Practical design concerns that influence reliability, security, operability, and the pace at which teams can change a system.</p>
+      </div>
+      <div class="topic-grid">
+        <article class="topic"><div class="topic-index">01 / PERFORMANCE</div><h3>Redis caching</h3><p>Choosing what to cache, cache-aside patterns, TTLs, invalidation, tenant-aware keys, and how to avoid stale data or hot-key bottlenecks.</p><div class="topic-tags"><span>Cache-aside</span><span>TTL</span><span>Invalidation</span></div></article>
+        <article class="topic"><div class="topic-index">02 / OPERABILITY</div><h3>Logging and observability</h3><p>Standardizing structured logs and exception handling in a .NET chassis, correlating logs with traces, and comparing OpenTelemetry, Fluent Bit, Loki, and OpenSearch.</p><div class="topic-tags"><span>OpenTelemetry</span><span>Structured logs</span><span>Trace correlation</span></div></article>
+        <article class="topic"><div class="topic-index">03 / RESILIENCE</div><h3>Throttling and backpressure</h3><p>Applying rate limits, quotas, and concurrency limits at the right boundary—gateway, API, or message consumer—to protect dependencies and keep tenants fair.</p><div class="topic-tags"><span>Rate limits</span><span>Quotas</span><span>Concurrency</span></div></article>
+        <article class="topic"><div class="topic-index">04 / SECURITY</div><h3>Authentication across services</h3><p>Designing clear trust boundaries for user and service identities, using OAuth 2.0 concepts and keeping authorization decisions explicit at each API.</p><div class="topic-tags"><span>OAuth 2.0</span><span>Identity</span><span>Authorization</span></div></article>
+        <article class="topic"><div class="topic-index">05 / AI ENGINEERING</div><h3>LLMs and spec-driven delivery</h3><p>Using multiple LLMs with Cursor AI to draft HLDs, LLDs, and implementation artifacts, then applying engineering review and validation before delivery.</p><div class="topic-tags"><span>LLMs</span><span>HLD / LLD</span><span>AI-assisted development</span></div></article>
+        <article class="topic"><div class="topic-index">06 / INTEGRATION</div><h3>MCP and tool-connected systems</h3><p>Exploring Model Context Protocol and tool calling as ways to connect language models to well-defined capabilities, data, and workflows.</p><div class="topic-tags"><span>MCP</span><span>Tool calling</span><span>RAG</span></div></article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <div><div class="section-kicker">Experience</div><h2>Selected leadership and architecture work.</h2></div>
+        <p class="section-intro">A career across engineering leadership, solution architecture, and hands-on platform modernization.</p>
+      </div>
+      <div class="experience">
+        <article class="role">
+          <div class="role-date"><b>Sep 2021 — Present</b>Technical Manager</div>
+          <div><h3>NSight Inc</h3><div class="role-org">Architecture leadership · .NET 10 microservices · AI-assisted engineering</div><ul><li>Lead monolith-to-microservices migration, defining service decomposition, interfaces, and cloud-native architecture.</li><li>Established an AI-driven specification process for HLDs, LLDs, and service manuals, with technical validation of generated artifacts.</li><li>Set technical roadmaps, author white papers, guide design and code reviews, mentor developers, and lead production root-cause analysis.</li></ul></div>
+        </article>
+        <article class="role">
+          <div class="role-date"><b>Mar 2021 — Sep 2021</b>Solution Architect</div>
+          <div><h3>GlobalLogic</h3><div class="role-org">Architecture roadmaps · Cloud cost optimization</div><ul><li>Developed architectural roadmaps and partnered with cross-functional teams to resolve client challenges and improve system performance.</li><li>Optimized Azure VM costs and codified cloud architecture and design practices.</li></ul></div>
+        </article>
+        <article class="role">
+          <div class="role-date"><b>Sep 2014 — Mar 2021</b>Project Lead</div>
+          <div><h3>Bold Technologies</h3><div class="role-org">Team leadership · .NET Core API platforms · Microservices transformation</div><ul><li>Led engineering delivery across multiple teams of around 20 members building .NET Core API platforms.</li><li>Directed legacy monolith transformation into a scalable microservices architecture, including service decomposition and implementation.</li><li>Spearheaded architectural improvements and product-retention initiatives focused on user experience and system efficiency.</li></ul></div>
+        </article>
+      </div>
+      <p class="earlier"><b>Earlier roles:</b> Lead Engineer, Samsung Research · Tech Lead, GlobalLogic · Tech Consultant, Headstrong · Senior Engineer, Sopra Group · Software Engineer, JKTechnosoft</p>
+    </section>
+
+    <section id="capabilities">
+      <div class="section-head"><div><div class="section-kicker">Capabilities</div><h2>Technology and engineering practice.</h2></div></div>
+      <div class="toolbox">
+        <div class="toolbox-card"><h3>Architecture and delivery</h3><div class="tool-list"><span>Solution architecture</span><span>Technical governance</span><span>Architecture reviews</span><span>Technical roadmaps</span><span>Agile / Scrum</span><span>BDD</span><span>SDLC / PDLC</span></div></div>
+        <div class="toolbox-card"><h3>Backend and distributed systems</h3><div class="tool-list"><span>C#</span><span>.NET Core / .NET 8 / .NET 10</span><span>ASP.NET Core</span><span>REST APIs</span><span>Microservices</span><span>Distributed systems</span><span>OOP / SOLID</span></div></div>
+        <div class="toolbox-card"><h3>Cloud and data</h3><div class="tool-list"><span>Microsoft Azure</span><span>GCP</span><span>Azure SQL</span><span>SQL Server</span><span>MongoDB</span><span>Database migration</span><span>Azure VM optimization</span></div></div>
+        <div class="toolbox-card"><h3>AI and engineering tools</h3><div class="tool-list"><span>Cursor AI</span><span>Multiple LLMs</span><span>RAG</span><span>MCP</span><span>GitHub</span><span>GitLab</span><span>Jira</span><span>New Relic</span><span>Seq</span><span>Kubernetes</span></div></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head"><div><div class="section-kicker">Education and certifications</div><h2>Foundations and continued learning.</h2></div></div>
+      <div class="toolbox">
+        <div class="toolbox-card"><h3>Education</h3><p><b>Master of Computer Applications</b><br>M D University Campus, Rohtak · 2003–2006</p><p><b>Bachelor of Science</b><br>MLN College, Yamuna Nagar · 2000–2003</p></div>
+        <div class="toolbox-card"><h3>Certifications</h3><p>Certified ScrumMaster® (CSM), Scrum Alliance · Nov 2023</p><p>Oracle Certified Associate (DBA)</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact"><div><div class="section-kicker" style="color:var(--cyan)">Contact</div><h2>Let’s talk about the platform you’re building.</h2><p>For engineering leadership, architecture, or .NET modernization conversations.</p></div><a class="button button-primary" href="mailto:vibhor254@gmail.com">Email Vibhor</a></div>
+    </section>
+    <footer>© <span id="year">2026</span> Vibhor Jain · Engineering leadership and .NET architecture</footer>
+  </main>
+</body>
+</html>
